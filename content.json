@@ -1,0 +1,56 @@
+{
+  "title": "My Data Publication",
+  "subtitle": "Updated quarterly — last revised April 2026",
+  "footer": "My Data Site · Published via GitHub Pages",
+
+  "sections": [
+
+    {
+      "id": "overview",
+      "type": "text",
+      "label": "Introduction",
+      "heading": "Overview",
+      "content": [
+        "Welcome to this data publication. This site presents structured datasets, charts, and supporting notes. All tables can be copied directly into Excel using the 'Copy for Excel' button above each table.",
+        "Replace this text, add new sections, or swap in your own CSV files and images by editing content.json."
+      ]
+    },
+
+    {
+      "id": "sales",
+      "type": "table",
+      "label": "Dataset 01",
+      "heading": "Sales Data",
+      "src": "data/sales.csv"
+    },
+
+    {
+      "id": "chart",
+      "type": "image",
+      "label": "Visualization",
+      "heading": "Revenue Chart",
+      "src": "data/chart.png",
+      "caption": "Monthly revenue trend — FY2025"
+    },
+
+    {
+      "id": "notes",
+      "type": "text",
+      "label": "Methodology",
+      "heading": "Notes",
+      "content": [
+        "Data sourced from internal reports. Figures are in USD thousands unless stated otherwise.",
+        "For questions or corrections, contact the data team."
+      ]
+    },
+
+    {
+      "id": "inventory",
+      "type": "table",
+      "label": "Dataset 02",
+      "heading": "Inventory",
+      "src": "data/inventory.csv"
+    }
+
+  ]
+}

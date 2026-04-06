@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Data Site</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:     #0f1117;
+      --paper:   #f5f2ec;
+      --accent:  #c94f1e;
+      --muted:   #8a8478;
+      --rule:    #d6d0c4;
+      --table-bg:#fffdf8;
+      --mono:    'DM Mono', monospace;
+      --serif:   'DM Serif Display', serif;
+      --sans:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      background: var(--ink);
+      color: #fff;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid var(--accent);
+      height: 64px;
+    }
+    .site-title {
+      font-family: var(--serif);
+      font-size: 1.45rem;
+      letter-spacing: 0.01em;
+    }
+    .site-title span { color: var(--accent); }
+
+    nav { display: flex; gap: 1.5rem; }
+    nav a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* ── LAYOUT ─────────────────────────────────── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+
+    /* ── PAGE TITLE ─────────────────────────────── */
+    #page-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+    }
+    #page-subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── SECTIONS ───────────────────────────────── */
+    .section { margin-bottom: 3rem; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-heading {
+      font-family: var(--serif);
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+    }
+
+    /* ── TEXT ───────────────────────────────────── */
+    .text-block p {
+      color: #2a2a2a;
+      font-weight: 300;
+      margin-bottom: 0.9rem;
+    }
+    .text-block p:last-child { margin-bottom: 0; }
+
+    /* ── IMAGE ──────────────────────────────────── */
+    .image-block { position: relative; }
+    .image-block img {
+      width: 100%;
+      max-height: 480px;
+      object-fit: contain;
+      border: 1px solid var(--rule);
+      background: #fff;
+      display: block;
+    }
+    .image-caption {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    /* ── TABLE ──────────────────────────────────── */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--rule);
+      border-radius: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      background: var(--table-bg);
+    }
+    thead {
+      background: var(--ink);
+      color: #fff;
+      position: sticky;
+      top: 64px;
+    }
+    thead th {
+      padding: 0.65rem 1rem;
+      text-align: left;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--rule); transition: background .15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fff; }
+    tbody td { padding: 0.55rem 1rem; vertical-align: top; }
+
+    .table-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+    .row-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--rule);
+      padding: 0.3rem 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .2s;
+      letter-spacing: 0.05em;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.copied { color: green; border-color: green; }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ── LOADING / ERROR ────────────────────────── */
+    #loading {
+      text-align: center;
+      padding: 4rem 0;
+      font-family: var(--mono);
+      color: var(--muted);
+    }
+    .error-msg {
+      background: #fff0ed;
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="site-title">Data<span>.</span>Published</div>
+  <nav id="nav-links"></nav>
+</header>
+
+<main>
+  <div id="loading">Loading content…</div>
+  <div id="content" style="display:none">
+    <h1 id="page-title"></h1>
+    <p id="page-subtitle"></p>
+    <div id="sections"></div>
+  </div>
+</main>
+
+<footer id="footer"></footer>
+
+<script>
+// ── CSV parser (handles quoted fields) ──────────────────────────────────────
+function parseCSV(text) {
+  const rows = [];
+  const lines = text.trim().split(/\r?\n/);
+  for (const line of lines) {
+    const cells = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { inQ = !inQ; continue; }
+      if (ch === ',' && !inQ) { cells.push(cur); cur = ''; continue; }
+      cur += ch;
+    }
+    cells.push(cur);
+    rows.push(cells);
+  }
+  return rows;
+}
+
+// ── Build a section ──────────────────────────────────────────────────────────
+function makeSection(sec, index) {
+  const el = document.createElement('div');
+  el.className = 'section';
+  if (sec.id) el.id = sec.id;
+
+  if (sec.label || sec.heading) {
+    if (sec.label) {
+      const lbl = document.createElement('div');
+      lbl.className = 'section-label';
+      lbl.textContent = sec.label;
+      el.appendChild(lbl);
+    }
+    if (sec.heading) {
+      const h = document.createElement('h2');
+      h.className = 'section-heading';
+      h.textContent = sec.heading;
+      el.appendChild(h);
+    }
+  }
+
+  if (sec.type === 'text') {
+    const div = document.createElement('div');
+    div.className = 'text-block';
+    const paras = Array.isArray(sec.content) ? sec.content : [sec.content];
+    paras.forEach(p => {
+      const pEl = document.createElement('p');
+      pEl.textContent = p;
+      div.appendChild(pEl);
+    });
+    el.appendChild(div);
+
+  } else if (sec.type === 'image') {
+    const div = document.createElement('div');
+    div.className = 'image-block';
+    const img = document.createElement('img');
+    img.src = sec.src;
+    img.alt = sec.caption || '';
+    div.appendChild(img);
+    if (sec.caption) {
+      const cap = document.createElement('div');
+      cap.className = 'image-caption';
+      cap.textContent = '↑ ' + sec.caption;
+      div.appendChild(cap);
+    }
+    el.appendChild(div);
+
+  } else if (sec.type === 'table') {
+    const placeholder = document.createElement('div');
+    placeholder.innerHTML = '<div class="row-count">Loading table…</div>';
+    el.appendChild(placeholder);
+
+    fetch(sec.src)
+      .then(r => { if (!r.ok) throw new Error('File not found'); return r.text(); })
+      .then(text => {
+        const rows = parseCSV(text);
+        if (rows.length < 1) { placeholder.innerHTML = '<div class="error-msg">Empty CSV.</div>'; return; }
+        const [headers, ...body] = rows;
+
+        // meta bar
+        const meta = document.createElement('div');
+        meta.className = 'table-meta';
+        const count = document.createElement('span');
+        count.className = 'row-count';
+        count.textContent = `${body.length} row${body.length !== 1 ? 's' : ''} × ${headers.length} columns`;
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.textContent = 'Copy for Excel';
+        btn.onclick = () => {
+          const tsv = [headers, ...body].map(r => r.join('\t')).join('\n');
+          navigator.clipboard.writeText(tsv).then(() => {
+            btn.textContent = '✓ Copied!';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = 'Copy for Excel'; btn.classList.remove('copied'); }, 2000);
+          });
+        };
+        meta.appendChild(count);
+        meta.appendChild(btn);
+
+        // table
+        const wrap = document.createElement('div');
+        wrap.className = 'table-wrapper';
+        const table = document.createElement('table');
+        const thead = document.createElement('thead');
+        const hRow = document.createElement('tr');
+        headers.forEach(h => {
+          const th = document.createElement('th');
+          th.textContent = h;
+          hRow.appendChild(th);
+        });
+        thead.appendChild(hRow);
+        table.appendChild(thead);
+
+        const tbody = document.createElement('tbody');
+        body.forEach(row => {
+          const tr = document.createElement('tr');
+          row.forEach(cell => {
+            const td = document.createElement('td');
+            td.textContent = cell;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        wrap.appendChild(table);
+
+        placeholder.innerHTML = '';
+        placeholder.appendChild(meta);
+        placeholder.appendChild(wrap);
+      })
+      .catch(err => {
+        placeholder.innerHTML = `<div class="error-msg">Could not load <code>${sec.src}</code>: ${err.message}</div>`;
+      });
+  }
+
+  return el;
+}
+
+// ── Main loader ──────────────────────────────────────────────────────────────
+fetch('content.json')
+  .then(r => r.json())
+  .then(cfg => {
+    document.title = cfg.title || 'My Data Site';
+    document.getElementById('page-title').textContent = cfg.title || '';
+    document.getElementById('page-subtitle').textContent = cfg.subtitle || '';
+    document.getElementById('footer').textContent =
+      cfg.footer || `© ${new Date().getFullYear()}`;
+
+    // nav links from sections that have an id & heading
+    const nav = document.getElementById('nav-links');
+    (cfg.sections || []).forEach(s => {
+      if (s.id && s.heading) {
+        const a = document.createElement('a');
+        a.href = '#' + s.id;
+        a.textContent = s.heading;
+        nav.appendChild(a);
+      }
+    });
+
+    const container = document.getElementById('sections');
+    (cfg.sections || []).forEach((sec, i) => container.appendChild(makeSection(sec, i)));
+
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('content').style.display = 'block';
+  })
+  .catch(() => {
+    document.getElementById('loading').innerHTML =
+      '<div class="error-msg">Could not load <strong>content.json</strong>. Make sure it exists in the same folder.</div>';
+  });
+</script>
+</body>
+</html>

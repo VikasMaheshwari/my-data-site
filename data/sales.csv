@@ -1,0 +1,9 @@
+Month,Region,Product,Units Sold,Revenue (USD),Margin %
+Jan 2025,North,Widget A,1200,48000,32
+Jan 2025,South,Widget B,850,34000,28
+Feb 2025,North,Widget A,1350,54000,34
+Feb 2025,South,Widget B,920,36800,29
+Mar 2025,North,Widget C,600,30000,41
+Mar 2025,South,Widget A,1100,44000,31
+Apr 2025,North,Widget B,980,39200,30
+Apr 2025,South,Widget C,750,37500,43
