@@ -146,8 +146,6 @@
     thead {
       background: var(--ink);
       color: #fff;
-      position: sticky;
-      top: 64px;
     }
     thead th {
       padding: 0.65rem 1rem;
@@ -282,6 +280,69 @@ function makeSection(sec, index) {
       div.appendChild(pEl);
     });
     el.appendChild(div);
+
+  } else if (sec.type === 'chart') {
+    const placeholder = document.createElement('div');
+    placeholder.innerHTML = '<div class="row-count">Loading chart…</div>';
+    el.appendChild(placeholder);
+
+    fetch(sec.src)
+      .then(r => { if (!r.ok) throw new Error('File not found'); return r.text(); })
+      .then(text => {
+        const rows = parseCSV(text);
+        const [headers, ...body] = rows;
+        const xIdx = headers.indexOf(sec.xKey);
+        const yIdx = headers.indexOf(sec.yKey);
+        if (xIdx < 0 || yIdx < 0) {
+          placeholder.innerHTML = `<div class="error-msg">Column not found in CSV.</div>`;
+          return;
+        }
+        const labels = body.map(r => r[xIdx]);
+        const values = body.map(r => parseFloat(r[yIdx]) || 0);
+        const max = Math.max(...values);
+
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'background:#fffdf8;border:1px solid var(--rule);padding:1.5rem 1rem 0.5rem;';
+
+        const chart = document.createElement('div');
+        chart.style.cssText = 'display:flex;align-items:flex-end;gap:6px;height:180px;';
+
+        labels.forEach((lbl, i) => {
+          const col = document.createElement('div');
+          col.style.cssText = 'display:flex;flex-direction:column;align-items:center;flex:1;height:100%;justify-content:flex-end;gap:3px;';
+
+          const valLbl = document.createElement('div');
+          valLbl.style.cssText = 'font-family:var(--mono);font-size:0.58rem;color:var(--muted);';
+          valLbl.textContent = values[i] >= 1000 ? (values[i]/1000).toFixed(0)+'k' : values[i];
+
+          const bar = document.createElement('div');
+          const pct = (values[i] / max) * 100;
+          bar.style.cssText = `width:100%;background:var(--ink);height:${pct}%;min-height:2px;`;
+          bar.title = `${lbl}: ${values[i].toLocaleString()}`;
+
+          const xLbl = document.createElement('div');
+          xLbl.style.cssText = 'font-family:var(--mono);font-size:0.58rem;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg);max-height:55px;overflow:hidden;margin-top:4px;';
+          xLbl.textContent = lbl;
+
+          col.appendChild(valLbl);
+          col.appendChild(bar);
+          col.appendChild(xLbl);
+          chart.appendChild(col);
+        });
+
+        const cap = document.createElement('div');
+        cap.className = 'image-caption';
+        cap.style.marginTop = '0.75rem';
+        cap.textContent = '↑ ' + (sec.caption || (sec.yKey + ' by ' + sec.xKey));
+
+        wrap.appendChild(chart);
+        wrap.appendChild(cap);
+        placeholder.innerHTML = '';
+        placeholder.appendChild(wrap);
+      })
+      .catch(err => {
+        placeholder.innerHTML = `<div class="error-msg">Could not load chart: ${err.message}</div>`;
+      });
 
   } else if (sec.type === 'image') {
     const div = document.createElement('div');

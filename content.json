@@ -26,10 +26,12 @@
 
     {
       "id": "chart",
-      "type": "image",
+      "type": "chart",
       "label": "Visualization",
       "heading": "Revenue Chart",
-      "src": "data/chart.png",
+      "src": "data/sales.csv",
+      "xKey": "Month",
+      "yKey": "Revenue (USD)",
       "caption": "Monthly revenue trend — FY2025"
     },
 
